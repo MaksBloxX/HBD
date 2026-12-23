@@ -8,7 +8,7 @@ Type a name and age, light the candles and start the party. Built with plain HTM
 - 3-tier cartoon cake with number candles
 - Confetti, fireworks and a Happy Birthday melody
 - Floating balloons with random wishes
-- Catch-the-gift surprise with a baby cat and an old-paper letter
+- Catch-the-gift surprise with a random baby pet (11 kinds, Panda and Unicorn are rare) and an old-paper letter
 - 3D tilt and twinkling stars
 - Share button that copies a personalised link
 
