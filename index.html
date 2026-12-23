@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Party!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fx-canvas"></canvas>
+    <div id="balloon-container"></div>
+
+    <!-- Intro Input Modal -->
+    <div class="intro-overlay" id="introOverlay">
+        <form class="intro-card" id="introForm">
+            <div class="intro-badge">🎂</div>
+            <h2>Birthday Party</h2>
+            <p>Enter name &amp; age to light the candles!</p>
+
+            <div class="input-group">
+                <label for="nameInput">Name</label>
+                <input type="text" id="nameInput" placeholder="e.g. Makshedul" maxlength="24" required autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="ageInput">Age (Candle Number)</label>
+                <input type="number" id="ageInput" placeholder="e.g. 22" min="1" max="120" required>
+            </div>
+
+            <button type="submit" class="start-btn">🎉 Start Party</button>
+        </form>
+    </div>
+
+    <!-- Top-Right Edit Button -->
+    <button class="edit-btn" id="editBtn">↻ Edit</button>
+
+    <!-- Main Birthday Stage -->
+    <div class="stage" id="stage">
+        <div class="cake-wrapper" id="cakeWrapper">
+            <!-- Dynamic Age Number Candles -->
+            <div class="candles-row" id="candlesRow" title="Click the flames to blow out & celebrate!"></div>
+
+            <!-- 3-Tier Different Size Cartoon Cake -->
+            <div class="tiers">
+                <!-- Bottom Tier (Wide) -->
+                <div class="tier tier-1">
+                    <svg class="frosting-svg" viewBox="0 0 180 24" preserveAspectRatio="none">
+                        <path fill="#ffffff" stroke="#231829" stroke-width="2.5" stroke-linejoin="round"
+                              d="M2,2 L178,2 L178,13 Q168,21 158,12 Q148,5 138,14 Q128,22 118,12 Q108,5 98,15 Q88,23 78,12 Q68,5 58,14 Q48,22 38,12 Q28,5 18,14 Q10,20 2,12 Z"/>
+                    </svg>
+                    <div class="cherry" style="left: 8px;"></div>
+                    <div class="cherry" style="right: 8px;"></div>
+                    <div class="sprinkle" style="top: 6px; left: 32px; background:#ff4d6d; transform: rotate(20deg);"></div>
+                    <div class="sprinkle" style="top: 8px; left: 86px; background:#00e5ff; transform: rotate(-25deg);"></div>
+                    <div class="sprinkle" style="top: 6px; right: 34px; background:#ffe600; transform: rotate(15deg);"></div>
+                </div>
+
+                <!-- Middle Tier (Medium) -->
+                <div class="tier tier-2">
+                    <svg class="frosting-svg" viewBox="0 0 140 24" preserveAspectRatio="none">
+                        <path fill="#ffdeeb" stroke="#231829" stroke-width="2.5" stroke-linejoin="round"
+                              d="M2,2 L138,2 L138,12 Q128,21 118,12 Q108,5 98,14 Q88,22 78,12 Q68,5 58,15 Q48,22 38,12 Q28,5 18,14 Q10,20 2,12 Z"/>
+                    </svg>
+                    <div class="cherry" style="left: 5px;"></div>
+                    <div class="cherry" style="right: 5px;"></div>
+                    <div class="sprinkle" style="top: 5px; left: 30px; background:#ffe600; transform: rotate(-18deg);"></div>
+                    <div class="sprinkle" style="top: 7px; left: 66px; background:#4deeea; transform: rotate(30deg);"></div>
+                    <div class="sprinkle" style="top: 5px; right: 28px; background:#ff2e63; transform: rotate(-12deg);"></div>
+                </div>
+
+                <!-- Top Tier (Small) -->
+                <div class="tier tier-3">
+                    <svg class="frosting-svg" viewBox="0 0 100 24" preserveAspectRatio="none">
+                        <path fill="#ffffff" stroke="#231829" stroke-width="2.5" stroke-linejoin="round"
+                              d="M2,2 L98,2 L98,12 Q88,21 78,12 Q68,5 58,15 Q48,22 38,12 Q28,5 18,14 Q10,20 2,12 Z"/>
+                    </svg>
+                    <div class="sprinkle" style="top: 5px; left: 18px; background:#ff4d6d; transform: rotate(25deg);"></div>
+                    <div class="sprinkle" style="top: 7px; right: 18px; background:#00e5ff; transform: rotate(-20deg);"></div>
+                </div>
+            </div>
+
+            <div class="plate"></div>
+        </div>
+
+        <!-- Fixed "Happy Birthday" + Exact Input Name -->
+        <div class="bday-heading">
+            <div class="title">Happy Birthday</div>
+            <div class="name" id="displayName">Makshedul</div>
+        </div>
+    </div>
+
+    <div class="hint" id="hintText">Pop the balloons &amp; click the candle flames for a BIG party blast!</div>
+
+<!-- ============ NEW EFFECTS ============ -->
+
+<canvas id="sky"></canvas>
+<div class="tools" id="tools">
+    <button id="shareBtn">🔗 Share link</button>
+</div>
+<!-- ============ BALLOON WISH + GIFT + KITTEN ============ -->
+
+<script src="script.js"></script>
+</body>
+</html>
