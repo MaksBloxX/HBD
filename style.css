@@ -643,3 +643,7 @@
 @keyframes waveHand { from { transform: rotate(-20deg); } to { transform: rotate(14deg); } }
 @keyframes swingHand { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
 .flycat { pointer-events: auto; cursor: pointer; }
+
+/* performance */
+.balloon { top: 0; left: 0; bottom: auto; transition: none; will-change: transform; }
+.intro-card, .edit-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }

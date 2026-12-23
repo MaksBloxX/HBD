@@ -82,7 +82,7 @@
 
         window.addEventListener('mousemove', (e) => {
             const now = Date.now();
-            if (now - lastSparkleTime > 15) {
+            if (now - lastSparkleTime > 40) {
                 spawnSparkles(e.clientX, e.clientY, 2);
                 lastSparkleTime = now;
             }
@@ -95,6 +95,7 @@
 
         /* ================= 3D FLUTTERING PAPER CREATOR ================= */
         function createPaper(x, y, vx, vy, color, decay = 0.0032) {
+            if (papers.length > (innerWidth < 700 ? 250 : 450)) return;
             papers.push({
                 x,
                 y,
@@ -190,8 +191,8 @@
 
             el.style.backgroundColor = color;
             el.style.setProperty('--b-color', color);
-            el.style.left = startX + 'vw';
-            el.style.transform = `scale(${scale})`;
+            el.dataset.s = scale;
+            el.style.transform = `translate3d(${startX}vw, 110vh, 0) scale(${scale})`;
 
             const bObj = {
                 el,
@@ -346,9 +347,9 @@
                 b.phase += b.swayFreq;
                 const offsetX = Math.sin(b.phase) * b.swayAmp;
 
-                b.el.style.top = b.y + 'px';
-                b.el.style.bottom = 'auto';
-                b.el.style.left = (b.baseX + offsetX) + 'px';
+                b.el.style.transform = `translate3d(${b.baseX + offsetX}px, ${b.y}px, 0) scale(${b.el.dataset.s})`;
+                
+                
 
                 if (b.y < -140) {
                     b.el.remove();
@@ -371,8 +372,8 @@
                 ctx.save();
                 ctx.globalAlpha = s.alpha;
                 ctx.fillStyle = s.color;
-                ctx.shadowBlur = 7;
-                ctx.shadowColor = s.color;
+                
+                
                 ctx.beginPath();
                 ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -429,7 +430,7 @@
     function size() {
         W = sky.width = innerWidth;
         H = sky.height = innerHeight;
-        stars = Array.from({ length: 110 }, () => ({
+        stars = Array.from({ length: innerWidth < 700 ? 40 : 70 }, () => ({
             x: Math.random() * W, y: Math.random() * H,
             z: Math.random() * .9 + .1, p: Math.random() * 6.3
         }));
