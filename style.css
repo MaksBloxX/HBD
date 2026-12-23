@@ -638,8 +638,8 @@
 .badge { color: #fff; font: 700 1.2rem 'Fredoka', sans-serif; margin-bottom: 8px; }
 .badge.lucky { color: #231829; background: linear-gradient(90deg, #ffd700, #fff3a0, #ffd700); padding: 6px 16px; border-radius: 20px; box-shadow: 0 0 24px #ffd700; }
 
-.wave { transform-origin: 83px 93px; animation: waveHand .45s ease-in-out infinite alternate; }
-.swing { transform-origin: 37px 93px; animation: swingHand .7s ease-in-out infinite alternate; }
-@keyframes waveHand { from { transform: rotate(-22deg); } to { transform: rotate(16deg); } }
-@keyframes swingHand { from { transform: rotate(-12deg); } to { transform: rotate(28deg); } }
+.wave { animation: waveHand .45s ease-in-out infinite alternate; }
+.swing { animation: swingHand .7s ease-in-out infinite alternate; }
+@keyframes waveHand { from { transform: rotate(-20deg); } to { transform: rotate(14deg); } }
+@keyframes swingHand { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
 .flycat { pointer-events: auto; cursor: pointer; }

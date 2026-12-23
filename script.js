@@ -544,11 +544,25 @@
     const wishLetter = name => `Dear ${name},\nHappy Birthday! May your days be full of joy, good health and big smiles. Stay happy always. 💛`;
     const TAPS = 5, GIFT_WAIT = 6000;
 
-    /* two moving hands: one waves, one swings */
-    const limbPath = (d, c, cls) => `<g class="${cls}"><path d="${d}" fill="none" style="stroke:#4a2c2a;stroke-width:17"/><path d="${d}" fill="none" style="stroke:${c};stroke-width:11"/></g>`;
-    const arms = c => limbPath('M37 93Q24 100 22 112', c, 'swing') + limbPath('M83 93Q100 92 106 76', c, 'wave');
+    /* species hands: paw, bunny, monkey, hoof, wing. Drawn pointing right from the shoulder */
+    const handShape = (type, c, tip) => {
+        const line = 'stroke="#4a2c2a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+        const p = (d, f) => `<path d="${d}" fill="${f}" ${line}/>`;
+        const o = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${line}/>`;
+        if (type === 'wing') return p('M-2 -8Q20 -20 35 -7Q29 -5 32 1Q25 1 27 7Q19 7 19 11Q8 15 -2 7Z', c) + p('M8 -3Q17 -6 24 -3M8 4Q13 3 18 4', 'none');
+        if (type === 'bunny') return o(17, 1, 12, c) + p('M28 -3l-5 1M29 4h-5', 'none');
+        if (type === 'monkey') return `<path d="M0 0Q14 11 29 1" fill="none" stroke="#4a2c2a" stroke-width="13" stroke-linecap="round"/>
+            <path d="M0 0Q14 11 29 1" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`
+            + o(31, -8, 4, tip) + o(35, 1, 9, tip) + p('M44 -2h-7M43 4h-6', 'none');
+        const arm = p('M0 -7C10 -7 14 -11 23 -10C36 -9 36 11 23 11C14 12 10 8 0 8Z', c);
+        if (type === 'hoof') return arm + p('M24 -10C36 -9 36 11 24 11Z', tip);
+        return arm + `<ellipse cx="25" cy="1" rx="6" ry="7" fill="${tip}"/>` + p('M32 -3l-5 1M32 5l-5-1', 'none');
+    };
+    const arms = (c, type = 'paw', tip = c) =>
+        `<g transform="translate(36 93) scale(-1 1) rotate(48)"><g class="swing">${handShape(type, c, tip)}</g></g>
+         <g transform="translate(84 93) rotate(-22)"><g class="wave">${handShape(type, c, tip)}</g></g>`;
 
-    const kitten = `<svg viewBox="0 0 120 135"><g stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+const kitten = `<svg viewBox="-12 0 144 135"><g stroke="#4a2c2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
         <g class="tail"><path fill="none" stroke-width="15" d="M82 112 Q112 114 104 80"/><path fill="none" stroke="#ffc078" stroke-width="10" d="M82 112 Q112 114 104 80"/></g>
         <ellipse fill="#ffc078" cx="60" cy="101" rx="29" ry="27"/><ellipse fill="#fff4e0" stroke="none" cx="60" cy="106" rx="17" ry="18"/>
         <ellipse fill="#fff4e0" cx="44" cy="125" rx="13" ry="8"/><ellipse fill="#fff4e0" cx="76" cy="125" rx="13" ry="8"/>
@@ -560,7 +574,7 @@
         <circle fill="#fff" cx="43" cy="48" r="4"/><circle fill="#fff" cx="83" cy="48" r="4"/><circle fill="#fff" cx="37" cy="58" r="2"/><circle fill="#fff" cx="77" cy="58" r="2"/></g>
         <g fill="#ff8fab" stroke="none" opacity=".7"><ellipse cx="28" cy="68" rx="8" ry="5"/><ellipse cx="92" cy="68" rx="8" ry="5"/></g>
         <path fill="#ff6f91" stroke-width="2" d="M55 63 h10 l-5 5z"/><path fill="none" stroke-width="2" d="M60 68 q-4 8 -10 2 M60 68 q4 8 10 2"/>
-        <path fill="#ff4d8d" d="M60 87 L42 80 v15Z M60 87 L78 80 v15Z"/><circle fill="#ffe066" cx="60" cy="87" r="5"/>${arms('#ffc078')}</g></svg>`;
+        <path fill="#ff4d8d" d="M60 87 L42 80 v15Z M60 87 L78 80 v15Z"/><circle fill="#ffe066" cx="60" cy="87" r="5"/>${arms('#ffc078', 'paw', '#fff4e0')}</g></svg>`;
 
     const giftBox = `<svg viewBox="0 0 100 100"><g stroke="#231829" stroke-width="3.5" stroke-linejoin="round">
         <rect fill="#ff5d8f" x="14" y="46" width="72" height="49" rx="6"/><rect fill="#ffe066" x="42" y="46" width="16" height="49"/>
@@ -579,13 +593,13 @@
     const nose = pa('M55 63h10l-5 5z', '#ff6f91') + pa('M60 68q-4 8-10 2M60 68q4 8 10 2', 'none');
     const beak = pa('M51 62h18l-9 12z', '#ff9f1c');
 
-    function draw({ fur, belly = '#fff4e0', limb = fur, tail = '', ears = '', head, marks = '', mouth = nose, top = '', arm = limb }) {
-        return `<svg viewBox="0 -14 120 149"><g stroke="${L}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    function draw({ fur, belly = '#fff4e0', limb = fur, tail = '', ears = '', head, marks = '', mouth = nose, top = '', arm = limb, hand = 'paw', tip = arm }) {
+        return `<svg viewBox="-12 -14 144 149"><g stroke="${L}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
             <g class="tail">${tail}</g>${ears}
             ${el(60, 101, 29, 27, fur)}${el(60, 106, 17, 18, belly, flat)}${pair(44, 125, 13, 8, limb)}
             ${head || el(60, 52, 43, 36, fur)}${marks}
             <g class="eyes" stroke="none">${pair(41, 53, 8, 10, '#3b2220')}${el(44, 49, 3.5, 3.5, '#fff')}${el(82, 49, 3.5, 3.5, '#fff')}</g>
-            ${pair(29, 68, 7, 4.5, '#ff8fab', 'stroke="none" opacity=".7"')}${mouth}${top}${arms(arm)}</g></svg>`;
+            ${pair(29, 68, 7, 4.5, '#ff8fab', 'stroke="none" opacity=".7"')}${mouth}${top}${arms(arm, hand, tip)}</g></svg>`;
     }
     const bushy = (c, tip) => pa('M82 115Q118 122 112 78Q90 82 82 115Z', c) + pa('M112 78Q102 80 99 90Q108 96 114 93Z', tip);
     const curl = c => pa('M84 112Q112 112 104 82', 'none', 'stroke-width="12"') + pa('M84 112Q112 112 104 82', 'none', `style="stroke:${c};stroke-width:7"`);
@@ -593,24 +607,24 @@
 
     const pets = [
         { name: 'Baby Cat', svg: kitten },
-        { name: 'Baby Dog', svg: draw({ fur: '#e0a875', tail: curl('#e0a875'), top: pa('M28 24Q4 18 8 62Q24 70 30 40ZM92 24Q116 18 112 62Q96 70 90 40Z', '#9c6644'), marks: el(60, 68, 22, 15, '#fff4e0', flat) }) },
-        { name: 'Baby Monkey', svg: draw({ fur: '#a0673f', belly: '#f6d3a8', tail: curl('#a0673f'), ears: pair(17, 52, 15, 15, '#a0673f') + pair(16, 52, 8, 8, '#f6d3a8', flat),
+        { name: 'Baby Dog', svg: draw({ tip: '#fff4e0', fur: '#e0a875', tail: curl('#e0a875'), top: pa('M28 24Q4 18 8 62Q24 70 30 40ZM92 24Q116 18 112 62Q96 70 90 40Z', '#9c6644'), marks: el(60, 68, 22, 15, '#fff4e0', flat) }) },
+        { name: 'Baby Monkey', svg: draw({ hand: 'monkey', tip: '#f6d3a8', fur: '#a0673f', belly: '#f6d3a8', tail: curl('#a0673f'), ears: pair(17, 52, 15, 15, '#a0673f') + pair(16, 52, 8, 8, '#f6d3a8', flat),
             marks: pair(43, 52, 17, 18, '#f6d3a8', flat) + el(60, 68, 25, 16, '#f6d3a8', flat) }) },
-        { name: 'White Rabbit', svg: draw({ fur: '#fff', belly: '#ffe4ec', tail: el(91, 112, 11, 11, '#fff'), ears: pair(43, 16, 11, 27, '#fff') + pair(43, 17, 5, 19, '#ff9fb2', flat) }) },
+        { name: 'White Rabbit', svg: draw({ hand: 'bunny', fur: '#fff', belly: '#ffe4ec', tail: el(91, 112, 11, 11, '#fff'), ears: pair(43, 16, 11, 27, '#fff') + pair(43, 17, 5, 19, '#ff9fb2', flat) }) },
         { name: 'Panda', lucky: true, svg: draw({ fur: '#fff', belly: '#fff', limb: '#2f2a33', ears: pair(27, 22, 15, 15, '#2f2a33'),
             marks: pair(40, 53, 14, 16, '#2f2a33', flat) + pair(41, 53, 10, 12, '#fff', flat) }) },
-        { name: 'Baby Sheep', svg: draw({ fur: '#fff', limb: '#6d5a57', ears: pair(12, 56, 15, 8, '#f2c9a5'),
+        { name: 'Baby Sheep', svg: draw({ hand: 'hoof', arm: '#fff', tip: '#6d5a57', fur: '#fff', limb: '#6d5a57', ears: pair(12, 56, 15, 8, '#f2c9a5'),
             head: [[30,34],[46,22],[64,19],[82,25],[94,40],[97,58],[86,74],[68,80],[48,80],[31,73],[23,56]].map(([x, y]) => el(x, y, 15, 15, '#fff')).join('') + el(60, 55, 35, 29, '#f8dcc0', flat) }) },
-        { name: 'Baby Tiger', svg: draw({ fur: '#ff9f43', tail: curl('#ff9f43'), ears: pair(27, 22, 15, 15, '#ff9f43') + pair(27, 22, 7, 7, '#ffd9b0', flat),
+        { name: 'Baby Tiger', svg: draw({ tip: '#fff4e0', fur: '#ff9f43', tail: curl('#ff9f43'), ears: pair(27, 22, 15, 15, '#ff9f43') + pair(27, 22, 7, 7, '#ffd9b0', flat),
             marks: el(60, 68, 22, 14, '#fff4e0', flat) + pa('M60 17v15M46 20l4 11M74 20l-4 11M19 48l13 4M19 59l12 0M101 48l-13 4M101 59l-12 0', 'none', 'stroke-width="5"') }) },
-        { name: 'Unicorn', lucky: true, svg: draw({ fur: '#fff', belly: '#f3e8ff', limb: '#c9a7ff', tail: bushy('#ff8fcf', '#8ee3f5'), ears: pointy('#fff', '#ff9fb2'),
+        { name: 'Unicorn', lucky: true, svg: draw({ hand: 'hoof', arm: '#fff', tip: '#c9a7ff', fur: '#fff', belly: '#f3e8ff', limb: '#c9a7ff', tail: bushy('#ff8fcf', '#8ee3f5'), ears: pointy('#fff', '#ff9fb2'),
             marks: el(60, 70, 24, 14, '#ffd6e8', flat), mouth: pair(52, 68, 2, 3, L) + pa('M52 77q8 6 16 0', 'none'),
             top: pa('M52 22L60-1L68 22Z', '#ffd166') + pa('M38 26Q48 10 62 22Q52 26 50 38Q46 28 38 26Z', '#c9a7ff') }) },
-        { name: 'Baby Owl', svg: draw({ fur: '#9b7653', limb: '#ff9f1c', arm: '#7a5a3c', ears: pointy('#9b7653', '#7a5a3c'), tail: '', marks: pair(41, 53, 18, 18, '#fff4e0'),
+        { name: 'Baby Owl', svg: draw({ hand: 'wing', fur: '#9b7653', limb: '#ff9f1c', arm: '#7a5a3c', ears: pointy('#9b7653', '#7a5a3c'), tail: '', marks: pair(41, 53, 18, 18, '#fff4e0'),
             mouth: beak }) },
-        { name: 'Baby Chick', svg: draw({ fur: '#ffe066', belly: '#fff0a3', limb: '#ff9f1c', arm: '#ffd43b', mouth: beak,
+        { name: 'Baby Chick', svg: draw({ hand: 'wing', fur: '#ffe066', belly: '#fff0a3', limb: '#ff9f1c', arm: '#ffd43b', mouth: beak,
             top: pa('M60 17Q48 2 58 3Q62 8 60 17Q66 1 73 7Q70 14 60 17Z', '#ffe066') }) },
-        { name: 'Baby Fox', svg: draw({ fur: '#f9732f', limb: '#5a3324', tail: bushy('#f9732f', '#fff'), ears: pointy('#f9732f', '#5a3324'),
+        { name: 'Baby Fox', svg: draw({ arm: '#f9732f', tip: '#5a3324', fur: '#f9732f', limb: '#5a3324', tail: bushy('#f9732f', '#fff'), ears: pointy('#f9732f', '#5a3324'),
             marks: pa('M18 58Q38 58 60 70Q82 58 102 58Q94 88 60 87Q26 88 18 58Z', '#fff', flat) }) }
     ];
     /* Lucky pets are rare: 5% each */
